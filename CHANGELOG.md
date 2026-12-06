@@ -1,3 +1,9 @@
+## [1.1.10](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.9...v1.1.10) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* preserve catalog option types with Patcher 2.8.2 ([7014ae0](https://github.com/xiliav/bens-morphe-patches/commit/7014ae063596669d213fe8dcbbec1db68ba0cac1))
+
 ## [1.1.9](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.8...v1.1.9) (2026-12-06)
 
 ### 🐛 Bug Fixes
