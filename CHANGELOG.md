@@ -1,3 +1,9 @@
+## [1.1.9](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.8...v1.1.9) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* update Patcher to 2.8.2 and declare Citizen minimum SDK ([4b1497e](https://github.com/xiliav/bens-morphe-patches/commit/4b1497e2af2806ac3190b3436a7a16f10636d09d))
+
 ## [1.1.8](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.7...v1.1.8) (2026-12-06)
 
 ### 🐛 Bug Fixes
