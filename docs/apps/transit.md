@@ -40,6 +40,6 @@ Morphe extracts the original signing certificate from the full input APK at patc
 
 ## Attribution
 
-Adapted from the [Transit patch and TransitHelper in rushiranpise/morphe-patches](https://github.com/rushiranpise/morphe-patches/tree/92c0fca0ae103a419c7fc61f9c5b8b38b7d6b82a/patches/src/main/kotlin/app/template/patches/thetransit), with updates for 6.4.0 and Morphe Patcher 2.6.0. The helper uses [LSPosed AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass).
+Adapted from the [Transit patch and TransitHelper in rushiranpise/morphe-patches](https://github.com/rushiranpise/morphe-patches/tree/92c0fca0ae103a419c7fc61f9c5b8b38b7d6b82a/patches/src/main/kotlin/app/template/patches/thetransit), with updates for 6.4.0 and Morphe Patcher 2.8.2. The helper uses [LSPosed AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass).
 
 See the repository's [license](../../LICENSE) and [notices](../../NOTICE).
