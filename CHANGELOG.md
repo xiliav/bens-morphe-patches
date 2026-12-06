@@ -1,3 +1,9 @@
+## [1.1.8](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.7...v1.1.8) (2026-12-06)
+
+### 🐛 Bug Fixes
+
+* **Transit:** support 6.4.0 (5129148) only ([a06357b](https://github.com/xiliav/bens-morphe-patches/commit/a06357b7357226c6eb00891f6c5a9abd8869ebc7))
+
 ## [1.1.7](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.6...v1.1.7) (2026-12-02)
 
 ### 🐛 Bug Fixes
