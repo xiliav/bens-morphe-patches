@@ -87,7 +87,15 @@ Run either command from the repository root to test and package just that app.
 ./gradlew -PpatchTarget=transit :patches:test :patches:buildAndroid
 ```
 
-Single-app outputs go to `patches/build/isolated/<target>/libs/`. Omit the property for the combined release and catalog. Citizen builds skip the Maps configuration and Android extension. Transit and combined builds use the checksum-verified Maps bundle from the local Git history. For a shallow clone, run `git fetch origin tag transit-maps-bundle-1.0.0` before building offline. Online builds can download the same pinned bundle if the object is absent.
+Single-app outputs go to `patches/build/isolated/<target>/libs/`. Omit the property for the combined release and catalog. Citizen builds skip the Maps configuration and Android extension. Transit and combined builds read `SHARED_MAPS_API_KEY` from the build environment.
+
+### Transit Maps configuration
+
+1. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**.
+2. Name the secret `SHARED_MAPS_API_KEY` and enter an Android Maps key authorized for your app. Save it with **Add secret**.
+3. Under **Actions → Release → Run workflow**, choose `main` to validate the configuration. This checks the key format. Confirm Maps authorization on the device.
+
+For local builds, set the same environment variable in your shell. Missing or malformed values fail Transit and combined builds. Automated compilation checks use synthetic data in a separate step. Release builds require the real secret and have no download fallback.
 
 The default Android Maps key is readable in bundles containing Transit. Keep personal credentials and original app binaries out of source control.
 
