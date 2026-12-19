@@ -34,6 +34,23 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Verify isolated patch builds
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for target in citizen transit; do
+            ./gradlew -PpatchTarget="$target" :patches:test :patches:buildAndroid
+            entries=$(jar tf patches/build/isolated/"$target"/libs/*.mpp)
+            if [[ "$target" == citizen ]]; then
+              grep -q '/citizen/' <<< "$entries"
+              if grep -Eq '/thetransit/|extensions/extension.mpe' <<< "$entries"; then exit 1; fi
+            else
+              grep -q '/thetransit/' <<< "$entries"
+              if grep -q '/citizen/' <<< "$entries"; then exit 1; fi
+            fi
+          done
+
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release

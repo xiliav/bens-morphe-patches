@@ -78,7 +78,18 @@ This project uses the official [Morphe patches template](https://github.com/Morp
 - GitHub Packages authentication may be required locally. Follow [Morphe's setup documentation](https://github.com/MorpheApp/morphe-documentation/blob/main/docs/morphe-development/1_setup.md); never commit a token. Actions uses its built-in `GITHUB_TOKEN`.
 - Release signing is optional and is not configured initially. Follow [Morphe's signing guide](https://github.com/MorpheApp/morphe-documentation/blob/main/docs/morphe-development/2_signing.md) to add a persistent signing key. The private key is ignored by git.
 
-Original app binaries, account information, and credentials are not part of this repository or its release assets.
+### Building one app locally
+
+Run either command from the repository root to test and package just that app.
+
+```sh
+./gradlew -PpatchTarget=citizen :patches:test :patches:buildAndroid
+./gradlew -PpatchTarget=transit :patches:test :patches:buildAndroid
+```
+
+Single-app outputs go to `patches/build/isolated/<target>/libs/`. Omit the property for the combined release and catalog. Citizen builds skip the Maps configuration and Android extension. Transit and combined builds use the checksum-verified Maps bundle from the local Git history. For a shallow clone, run `git fetch origin tag transit-maps-bundle-1.0.0` before building offline. Online builds can download the same pinned bundle if the object is absent.
+
+The default Android Maps key is readable in bundles containing Transit. Keep personal credentials and original app binaries out of source control.
 
 ## Attribution and license
 
