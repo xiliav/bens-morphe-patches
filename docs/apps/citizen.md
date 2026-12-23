@@ -21,7 +21,7 @@ The patch overrides local Plus/Protect checks and suppresses paywalls. It does n
 
 The implementation uses 34 required targets and fails visibly if any cannot be matched. It preserves invitation, education, and challenge handlers, changes only the family collector's entitlement flag, and calls superclass initialization before dismissing the five paywall activities.
 
-The purchase and Protect button helper fingerprints include a paywall-call anchor. The family-plan collector matches its current continuation type and entitlement field, preserving invitation routing and Safety Network navigation.
+The purchase and Protect button helpers match their stable parameter types, access flags, return type and paywall-call anchor. Their obfuscated class and method names are ignored. Renamed reference parameters are accepted only in the existing positions. The family-plan collector matches an owning FamilyPlanBenefitActivity field and the specific entitlement read, allowing its continuation type and nested class name to change. These fingerprints have unique matches in the saved 0.1322.0 and 0.1323.0 builds. Future versions still require validation before compatibility is declared.
 
 ## Attribution
 

@@ -226,9 +226,8 @@ val PostDemoRealCallUpsellActivityOnCreateFingerprint = Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL)
 )
 
+// Match helpers by signature and their paywall call, allowing R8 to rename their classes and methods.
 val PurchasePremiumHelperFingerprint = Fingerprint(
-    definingClass = "Lhyd;",
-    name = "a",
     parameters = listOf(
         "Landroid/content/Context;",
         "Z",
@@ -247,14 +246,12 @@ val PurchasePremiumHelperFingerprint = Fingerprint(
 )
 
 val ProtectFabHelperFingerprint = Fingerprint(
-    definingClass = "Lgyd;",
-    name = "a",
     parameters = listOf(
         "Lsp0n/citizen/data/variablesettings/VariableSettingsRepository;",
         "Lsp0n/citizen/data/store/PreferenceStorage;",
-        "Lwo;",
+        "L", // Reference type varies between builds.
         "Z",
-        "Lg57;",
+        "L",
         "Lsp0n/citizen/premium/purchase/ui/ProtectFabOrigin;"
     ),
     returnType = "V",
@@ -268,10 +265,15 @@ val ProtectFabHelperFingerprint = Fingerprint(
     )
 )
 
+// Identify the collector by its owning activity and entitlement read.
 val FamilyPlanBenefitFlowCollectorFingerprint = Fingerprint(
-    definingClass = "Lsp0n/citizen/social/safetynetwork/FamilyPlanBenefitActivity\$a\$a\$a;",
+    custom = { _, classDef ->
+        classDef.fields.any {
+            it.type == "Lsp0n/citizen/social/safetynetwork/FamilyPlanBenefitActivity;"
+        }
+    },
     name = "emit",
-    parameters = listOf("Ljava/lang/Object;", "Lw04;"),
+    parameters = listOf("Ljava/lang/Object;", "L"),
     returnType = "Ljava/lang/Object;",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     filters = listOf(
