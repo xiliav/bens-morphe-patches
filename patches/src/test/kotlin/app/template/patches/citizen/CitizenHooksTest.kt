@@ -17,7 +17,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodRefere
 import org.junit.Assert.*
 import org.junit.Test
 
-/** Minimal instruction fixtures for the signatures observed in Citizen 0.1322.0. */
+/** Minimal instruction fixtures for the signatures observed in Citizen 0.1323.0. */
 class CitizenHooksTest {
     private fun classDef(method: ImmutableMethod) = ImmutableClassDef(
         method.definingClass, AccessFlags.PUBLIC.value, "Ljava/lang/Object;",
@@ -36,11 +36,11 @@ class CitizenHooksTest {
         ) else listOf(
             "Lsp0n/citizen/data/variablesettings/VariableSettingsRepository;",
             "Lsp0n/citizen/data/store/PreferenceStorage;",
-            "Lyn;", booleanType, "Ln27;",
+            "Lwo;", booleanType, "Lg57;",
             "Lsp0n/citizen/premium/purchase/ui/ProtectFabOrigin;"
         )
         return ImmutableMethod(
-            if (purchase) "Lthd;" else "Lshd;", "a",
+            if (purchase) "Lhyd;" else "Lgyd;", "a",
             parameters.map { ImmutableMethodParameter(it, null, null) },
             if (purchase) "Landroid/content/Intent;" else "V",
             AccessFlags.PUBLIC.value or AccessFlags.STATIC.value, null, null,
@@ -65,7 +65,7 @@ class CitizenHooksTest {
     }
 
     private fun familyCollector(
-        continuation: String = "Ljy3;",
+        continuation: String = "Lw04;",
         fields: List<String> = listOf("a", "b", "c")
     ) = ImmutableMethod(
         "Lsp0n/citizen/social/safetynetwork/FamilyPlanBenefitActivity\$a\$a\$a;", "emit",
