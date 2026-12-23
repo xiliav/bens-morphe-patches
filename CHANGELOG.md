@@ -1,3 +1,9 @@
+## [1.1.15](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.14...v1.1.15) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **Citizen:** allow patch attempts on unrestricted app versions ([f312251](https://github.com/xiliav/bens-morphe-patches/commit/f312251ac341fbf5288058655119ba7bd6b22955))
+
 ## [1.1.14](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.13...v1.1.14) (2026-12-23)
 
 ### 🐛 Bug Fixes

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T03:52:09",
-  "description": "## [1.1.14](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.13...v1.1.14) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **Citizen:** match renamed helpers using structural fingerprints ([e0401e3](https://github.com/xiliav/bens-morphe-patches/commit/e0401e354bba761fb5e1a241c8ee620e34f636d4))",
-  "download_url": "https://github.com/xiliav/bens-morphe-patches/releases/download/v1.1.14/patches-1.1.14.mpp",
+  "created_at": "2026-12-23T04:21:14",
+  "description": "## [1.1.15](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.14...v1.1.15) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **Citizen:** allow patch attempts on unrestricted app versions ([f312251](https://github.com/xiliav/bens-morphe-patches/commit/f312251ac341fbf5288058655119ba7bd6b22955))",
+  "download_url": "https://github.com/xiliav/bens-morphe-patches/releases/download/v1.1.15/patches-1.1.15.mpp",
   "signature_download_url": "",
-  "version": "1.1.14"
+  "version": "1.1.15"
 }
