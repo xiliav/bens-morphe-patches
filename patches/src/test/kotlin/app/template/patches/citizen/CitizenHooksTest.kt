@@ -1,6 +1,7 @@
 package app.template.patches.citizen
 
 import app.morphe.patcher.Fingerprint
+import app.template.patches.shared.Constants.CITIZEN_COMPATIBILITY
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
@@ -20,6 +21,12 @@ import org.junit.Test
 
 /** Minimal instruction fixtures for the signatures observed in Citizen 0.1323.0. */
 class CitizenHooksTest {
+    @Test
+    fun `Citizen version selection accepts future builds`() {
+        assertTrue(CITIZEN_COMPATIBILITY.supports("0.1323.0", 1157L))
+        assertTrue(CITIZEN_COMPATIBILITY.supports("0.9999.0", 9999L))
+    }
+
     private fun classDef(method: ImmutableMethod, withOwner: Boolean = true) = ImmutableClassDef(
         method.definingClass, AccessFlags.PUBLIC.value, "Ljava/lang/Object;",
         null, null, null, listOf(
