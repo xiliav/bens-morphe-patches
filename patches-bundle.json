@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-19T02:22:11",
-  "description": "## [1.1.12](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.11...v1.1.12) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **Transit:** persist the bundled Maps key in the APK manifest ([f860f5c](https://github.com/xiliav/bens-morphe-patches/commit/f860f5ce0bf87fa84b8758ad7820bb07628257e7))",
-  "download_url": "https://github.com/xiliav/bens-morphe-patches/releases/download/v1.1.12/patches-1.1.12.mpp",
+  "created_at": "2026-12-23T03:35:22",
+  "description": "## [1.1.13](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.12...v1.1.13) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **Citizen:** support 0.1323.0 (1157) ([64d5b38](https://github.com/xiliav/bens-morphe-patches/commit/64d5b38a371a9b86b3537687067aa3967fe6872c))",
+  "download_url": "https://github.com/xiliav/bens-morphe-patches/releases/download/v1.1.13/patches-1.1.13.mpp",
   "signature_download_url": "",
-  "version": "1.1.12"
+  "version": "1.1.13"
 }

@@ -1,3 +1,9 @@
+## [1.1.13](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.12...v1.1.13) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **Citizen:** support 0.1323.0 (1157) ([64d5b38](https://github.com/xiliav/bens-morphe-patches/commit/64d5b38a371a9b86b3537687067aa3967fe6872c))
+
 ## [1.1.12](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.11...v1.1.12) (2026-12-19)
 
 ### 🐛 Bug Fixes
