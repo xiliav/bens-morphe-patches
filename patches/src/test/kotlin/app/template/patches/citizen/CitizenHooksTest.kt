@@ -110,6 +110,40 @@ class CitizenHooksTest {
     }
 
     @Test
+    fun `historical Citizen signatures tolerate observed R8 renames`() {
+        // Archived signatures from 0.1318.0, 0.1319.0, 0.1320.0 and 0.1321.1.
+        val releases = listOf(
+            listOf("Lbfd;", "Lafd;", "Lzn;", "Lk27;", "Lyx3;"),
+            listOf("Lhcd;", "Lgcd;", "Lbo;", "Lf17;", "Lxx3;"),
+            listOf("Ljfd;", "Lifd;", "Lao;", "Ld17;", "Lhx3;"),
+            listOf("Lthd;", "Lshd;", "Lzn;", "Lx17;", "Lzx3;")
+        )
+        for (release in releases) {
+            for (purchase in listOf(true, false)) {
+                val original = helper(purchase)
+                val parameters = original.parameterTypes.mapIndexed { index, type ->
+                    when {
+                        !purchase && index == 2 -> release[2]
+                        !purchase && index == 4 -> release[3]
+                        else -> type.toString()
+                    }
+                }
+                val method = ImmutableMethod(
+                    release[if (purchase) 0 else 1], original.name,
+                    parameters.map { ImmutableMethodParameter(it, null, null) },
+                    original.returnType, original.accessFlags,
+                    null, null, original.implementation
+                )
+                assertMatch(
+                    if (purchase) PurchasePremiumHelperFingerprint else ProtectFabHelperFingerprint,
+                    method, true
+                )
+            }
+            assertMatch(FamilyPlanBenefitFlowCollectorFingerprint, familyCollector(release[4]), true)
+        }
+    }
+
+    @Test
     fun `obfuscated helper classes require the paywall method call anchor`() {
         assertMatch(PurchasePremiumHelperFingerprint, helper(true, withPaywallCall = false), false)
         assertMatch(ProtectFabHelperFingerprint, helper(false, withPaywallCall = false), false)
