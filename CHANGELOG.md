@@ -1,3 +1,9 @@
+## [1.1.14](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.13...v1.1.14) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **Citizen:** match renamed helpers using structural fingerprints ([e0401e3](https://github.com/xiliav/bens-morphe-patches/commit/e0401e354bba761fb5e1a241c8ee620e34f636d4))
+
 ## [1.1.13](https://github.com/xiliav/bens-morphe-patches/compare/v1.1.12...v1.1.13) (2026-12-23)
 
 ### 🐛 Bug Fixes
